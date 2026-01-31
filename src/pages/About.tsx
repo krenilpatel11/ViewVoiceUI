@@ -3,12 +3,12 @@ import { ShieldCheck, Code2, HeartHandshake, Globe2 } from "lucide-react"
 
 export function AboutPage() {
   return (
-    <div className="min-h-screen bg-background pt-20">
+    <div className="min-h-screen bg-background pt-20 mb-20">
       {/* Hero */}
-      <section className="container py-20 text-center space-y-6">
+      <section className="container py-12 md:py-20 text-center space-y-6">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          animate={{ opacity: 1, y: 2}}
           className="text-4xl md:text-6xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-blue-600"
         >
           Empowering Business with Clarity

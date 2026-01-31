@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { MoreHorizontal } from "lucide-react"
+import { MoreHorizontal, FileText, Download } from "lucide-react"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,8 +17,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { useState } from "react"
+import { toast } from "sonner"
 
-const invoices = [
+const initialInvoices = [
   {
     invoice: "INV001",
     status: "Paid",
@@ -54,16 +57,51 @@ const invoices = [
     date: "2023-12-15",
     vendor: "AWS",
   },
+  {
+    invoice: "INV006",
+    status: "Pending",
+    total: "$200.00",
+    date: "2023-12-14",
+    vendor: "GitHub",
+  },
+  {
+    invoice: "INV007",
+    status: "Paid",
+    total: "$300.00",
+    date: "2023-12-13",
+    vendor: "Vercel",
+  },
 ]
 
 export function RecentInvoices() {
+  const [filter, setFilter] = useState("")
+
+  const filteredInvoices = initialInvoices.filter((inv) =>
+    inv.vendor.toLowerCase().includes(filter.toLowerCase()) ||
+    inv.invoice.toLowerCase().includes(filter.toLowerCase())
+  )
+
+  const handleDownload = (id: string) => {
+    toast.success(`Downloading invoice ${id}...`)
+  }
+
   return (
     <Card className="col-span-12">
       <CardHeader className="px-7">
-        <CardTitle>Recent Invoices</CardTitle>
-        <CardDescription>
-          Recent invoices from your vendors.
-        </CardDescription>
+        <div className="flex items-center justify-between">
+          <div>
+            <CardTitle>Recent Invoices</CardTitle>
+            <CardDescription>
+              Recent invoices from your vendors.
+            </CardDescription>
+          </div>
+          <Input
+            placeholder="Filter invoices..."
+            className="max-w-xs"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+          />
+        </div>
       </CardHeader>
       <CardContent>
         <Table>
@@ -78,36 +116,50 @@ export function RecentInvoices() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {invoices.map((invoice) => (
-              <TableRow key={invoice.invoice}>
-                <TableCell className="font-medium">{invoice.invoice}</TableCell>
-                <TableCell>{invoice.vendor}</TableCell>
-                <TableCell className="hidden sm:table-cell">
-                  <Badge variant={invoice.status === "Paid" ? "secondary" : "outline"}>
-                    {invoice.status}
-                  </Badge>
-                </TableCell>
-                <TableCell className="hidden md:table-cell">
-                  {invoice.date}
-                </TableCell>
-                <TableCell className="text-right">{invoice.total}</TableCell>
-                <TableCell className="text-right">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button aria-haspopup="true" size="icon" variant="ghost">
-                        <MoreHorizontal className="h-4 w-4" />
-                        <span className="sr-only">Toggle menu</span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem>Download PDF</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+            {filteredInvoices.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={6} className="h-24 text-center">
+                  No results.
                 </TableCell>
               </TableRow>
-            ))}
+            ) : (
+              filteredInvoices.map((invoice) => (
+                <TableRow key={invoice.invoice}>
+                  <TableCell className="font-medium">{invoice.invoice}</TableCell>
+                  <TableCell>{invoice.vendor}</TableCell>
+                  <TableCell className="hidden sm:table-cell">
+                    <Badge variant={invoice.status === "Paid" ? "secondary" : "outline"}>
+                      {invoice.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell">
+                    {invoice.date}
+                  </TableCell>
+                  <TableCell className="text-right">{invoice.total}</TableCell>
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button aria-haspopup="true" size="icon" variant="ghost">
+                          <MoreHorizontal className="h-4 w-4" />
+                          <span className="sr-only">Toggle menu</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                        <DropdownMenuItem>
+                          <FileText className="mr-2 h-4 w-4" />
+                          View Details
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDownload(invoice.invoice)}>
+                          <Download className="mr-2 h-4 w-4" />
+                          Download PDF
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </CardContent>

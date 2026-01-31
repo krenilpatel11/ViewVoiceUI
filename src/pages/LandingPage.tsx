@@ -18,7 +18,7 @@ export function LandingPage() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-20 pb-32 md:pt-32 md:pb-48">
+      <section className="relative overflow-hidden pt-20 pb-20 md:pt-32 md:pb-32">
         {/* Abstract Background Gradient */}
         <div className="absolute inset-0 bg-background z-[-1]">
           <div className="absolute top-0 right-[-10%] w-[60%] h-[60%] bg-primary/10 rounded-full blur-[120px] animate-pulse" />
@@ -67,7 +67,7 @@ export function LandingPage() {
       {/* Feature Highlights */}
       <section className="py-20 bg-secondary/20">
         <div className="container">
-          <div className="text-center mb-16 space-y-2">
+          <div className="text-center mb-12 space-y-2">
             <h2 className="text-3xl font-bold tracking-tight md:text-5xl">Why ViewVoice?</h2>
             <p className="text-muted-foreground text-lg">Everything you need to manage business finances without the headache.</p>
           </div>
@@ -104,7 +104,7 @@ export function LandingPage() {
       {/* How it Works */}
       <section className="py-20">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-16">How It Works</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 relative">
             {/* Step Lines for desktop */}
             <div className="hidden md:block absolute top-12 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-transparent via-border to-transparent z-[-1]" />
@@ -144,9 +144,9 @@ export function LandingPage() {
 
       {/* CTA Banner */}
       <section className="py-24 bg-primary/5">
-        <div className="container max-w-4xl text-center space-y-8">
+        <div className="container max-w-4xl text-center space-y-4">
           <h2 className="text-4xl font-bold">Ready to modernize your finance stack?</h2>
-          <p className="text-xl text-muted-foreground">Join thousands of businesses saving hours on manual data entry every week.</p>
+          <p className="text-xl text-muted-foreground pb-3">Join thousands of businesses saving hours on manual data entry every week.</p>
           <Link to="/upload">
             <Button size="lg" className="rounded-full h-14 px-10 text-xl font-semibold shadow-2xl hover:scale-105 transition-transform">
               Get Started for Free

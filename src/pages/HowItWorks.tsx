@@ -147,10 +147,10 @@ function TimelineStep({ step, index }: { step: any, index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className={`relative flex flex-col md:flex-row items-center gap-8 ${isEven ? 'md:flex-row-reverse' : ''}`}
+      className={`relative flex flex-col md:flex-row items-center gap-8 md:gap-24 ${isEven ? 'md:flex-row-reverse' : ''}`}
     >
       {/* Content Side */}
-      <div className={`flex-1 w-full pl-16 md:pl-0 ${isEven ? 'md:text-left' : 'md:text-right'}`}>
+      <div className={`flex-1 w-full pl-20 md:pl-0 ${isEven ? 'md:text-left' : 'md:text-right'}`}>
         <h3 className="text-2xl font-bold mb-2 flex items-center md:inline-flex gap-2">
           {step.title}
           <Tooltip>
@@ -166,14 +166,14 @@ function TimelineStep({ step, index }: { step: any, index: number }) {
       </div>
 
       {/* Center Node */}
-      <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 flex items-center justify-center z-10">
+      <div className="absolute left-0 top-1/2 -translate-y-1/2 md:left-1/2 md:-translate-x-1/2 flex items-center justify-center z-10">
         <div className={`h-14 w-14 rounded-full border-4 border-background shadow-lg flex items-center justify-center ${step.color} bg-white transition-transform hover:scale-110`}>
           <step.icon className="h-6 w-6" />
         </div>
       </div>
 
       {/* Visual Side */}
-      <Card className={`flex-1 w-full ml-16 md:ml-0 overflow-hidden border-none shadow-md hover:shadow-xl transition-shadow bg-white/50 backdrop-blur-sm ${isEven ? 'md:mr-auto' : 'md:ml-auto'}`}>
+      <Card className={`flex-1 w-full ml-20 md:ml-0 overflow-hidden border-none shadow-md hover:shadow-xl transition-shadow bg-white/50 backdrop-blur-sm ${isEven ? 'md:mr-auto' : 'md:ml-auto'}`}>
         <CardContent className="p-6 flex items-center justify-center min-h-[160px]">
           {step.content}
         </CardContent>
