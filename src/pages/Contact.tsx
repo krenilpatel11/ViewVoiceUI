@@ -38,10 +38,13 @@ export function ContactPage() {
   })
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    toast.success("Message sent!", {
+    // Open mailto so message is actually sent
+    const subject = encodeURIComponent(`ViewVoice Contact: ${values.name}`)
+    const body    = encodeURIComponent(`From: ${values.name} <${values.email}>\n\n${values.message}`)
+    window.location.href = `mailto:hello@viewvoice.app?subject=${subject}&body=${body}`
+    toast.success("Opening your email client…", {
       description: "We'll get back to you within 24 hours."
     })
-    console.log(values)
     form.reset()
   }
 

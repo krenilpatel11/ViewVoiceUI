@@ -1,30 +1,78 @@
-import { Share2, LayoutDashboard, CloudUpload } from "lucide-react"
+import { NavLink } from "react-router-dom"
+import { LayoutDashboard, CloudUpload, Share2, FileBarChart2 } from "lucide-react"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Link } from "react-router-dom"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
+
+const items = [
+  { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { to: "/upload",    icon: CloudUpload,     label: "Upload"    },
+]
 
 export function Sidebar() {
   return (
-    <div className="fixed left-6 top-1/3 z-50 flex flex-col gap-4 rounded-full bg-white p-2 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-      {/* Actually the screenshot shows a pill with + and share, separated by nothing or space */}
-      <div className="flex flex-col items-center gap-2">
-        {/* Vertical Pill container */}
-        <div className="flex flex-col items-center gap-4 py-2">
-          <Link to="/">
-            <Button variant="ghost" size="icon" className="h-10 w-10 hover:bg-gray-100 rounded-full">
-              <LayoutDashboard className="h-5 w-5 text-gray-600" />
-            </Button>
-          </Link>
-          <Link to="/upload">
-            <Button variant="ghost" size="icon" className="h-10 w-10 hover:bg-gray-100 rounded-full">
-              <CloudUpload className="h-5 w-5 text-gray-600" />
-            </Button>
-          </Link>
-          <div className="w-8 h-[1px] bg-gray-100" />
-          <Button variant="ghost" size="icon" className="h-10 w-10 hover:bg-gray-100 rounded-full">
-            <Share2 className="h-5 w-5 text-gray-600" />
-          </Button>
+    <TooltipProvider delayDuration={200}>
+      <aside className="fixed left-4 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-1 bg-white dark:bg-card border border-border rounded-2xl px-1.5 py-2 shadow-card-lg">
+        {/* Logo dot */}
+        <div className="h-7 w-7 rounded-xl bg-gradient-brand flex items-center justify-center mb-1">
+          <FileBarChart2 className="h-[14px] w-[14px] text-white" />
         </div>
-      </div>
-    </div>
+
+        <div className="w-full h-px bg-border my-1" />
+
+        {items.map(({ to, icon: Icon, label }) => (
+          <Tooltip key={to}>
+            <TooltipTrigger asChild>
+              <NavLink to={to}>
+                {({ isActive }) => (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className={cn(
+                      "h-9 w-9 rounded-xl transition-colors",
+                      isActive
+                        ? "bg-indigo-50 dark:bg-indigo-900/30 text-primary"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                  </Button>
+                )}
+              </NavLink>
+            </TooltipTrigger>
+            <TooltipContent side="right" className="text-xs">
+              {label}
+            </TooltipContent>
+          </Tooltip>
+        ))}
+
+        <div className="w-full h-px bg-border my-1" />
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-9 w-9 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+              onClick={() => {
+                if (navigator.share) {
+                  navigator.share({ title: "ViewVoice", url: window.location.href })
+                } else {
+                  navigator.clipboard.writeText(window.location.href)
+                }
+              }}
+            >
+              <Share2 className="h-4 w-4" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="right" className="text-xs">Share</TooltipContent>
+        </Tooltip>
+      </aside>
+    </TooltipProvider>
   )
 }

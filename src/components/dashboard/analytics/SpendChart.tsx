@@ -1,21 +1,19 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-
-const data = [
-  { month: "Jan", amount: 1200 },
-  { month: "Feb", amount: 2100 },
-  { month: "Mar", amount: 800 },
-  { month: "Apr", amount: 1600 },
-  { month: "May", amount: 2400 },
-  { month: "Jun", amount: 3200 },
-  { month: "Jul", amount: 2800 },
-]
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { useInvoiceData, SUPPORTED_CURRENCIES } from "@/context/InvoiceContext"
 
 export function SpendChart() {
+  const { displayMonthlySpend: data, hasRealData, displayCurrency, formatAmount } = useInvoiceData()
+
+  const sym = SUPPORTED_CURRENCIES.find(c => c.code === displayCurrency)?.symbol ?? "$"
+
   return (
     <Card className="col-span-12 lg:col-span-8">
       <CardHeader>
         <CardTitle>Monthly Spend</CardTitle>
+        <CardDescription>
+          {hasRealData ? `Based on your uploaded invoices · displayed in ${displayCurrency}` : "Demo data — upload invoices to see real trends"}
+        </CardDescription>
       </CardHeader>
       <CardContent className="pl-2">
         <div className="h-[300px] w-full">
@@ -28,16 +26,16 @@ export function SpendChart() {
                 axisLine={false}
                 tickMargin={10}
                 fontSize={12}
-                tickFormatter={(value) => value.slice(0, 3)}
               />
               <YAxis
                 tickLine={false}
                 axisLine={false}
                 tickMargin={10}
                 fontSize={12}
-                tickFormatter={(value) => `$${value}`}
+                tickFormatter={(v) => `${sym}${v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v}`}
               />
               <Tooltip
+                formatter={(value) => [formatAmount(value as number), "Spend"]}
                 contentStyle={{ borderRadius: "8px", border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.1)" }}
                 cursor={{ stroke: "#e2e8f0", strokeWidth: 1 }}
               />
